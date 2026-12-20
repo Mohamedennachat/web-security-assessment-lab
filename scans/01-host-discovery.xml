@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.991 scan initiated Sun Dec 13 12:57:13 2026 as: /usr/lib/nmap/nmap -sn -oA scans/01-host-discovery 192.168.56.129 -->
+<nmaprun scanner="nmap" args="/usr/lib/nmap/nmap -sn -oA scans/01-host-discovery 192.168.56.129" start="1797184633" startstr="Sun Dec 13 12:57:13 2026" version="7.991" xmloutputversion="1.05">
+<verbose level="0"/>
+<debugging level="0"/>
+<host><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="192.168.56.129" addrtype="ipv4"/>
+<address addr="00:0C:29:21:02:94" addrtype="mac" vendor="VMware"/>
+<hostnames>
+</hostnames>
+<times srtt="447" rttvar="5000" to="100000"/>
+</host>
+<runstats><finished time="1797184637" timestr="Sun Dec 13 12:57:17 2026" summary="Nmap done at Sun Dec 13 12:57:17 2026; 1 IP address (1 host up) scanned in 4.59 seconds" elapsed="4.59" exit="success"/><hosts up="1" down="0" total="1"/>
+</runstats>
+</nmaprun>

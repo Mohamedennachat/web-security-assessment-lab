@@ -1,0 +1,149 @@
+# Nmap 7.991 scan initiated Sat Dec 19 19:47:01 2026 as: /usr/lib/nmap/nmap -Pn -sV --script vuln -p 21,22,23,25,53,80,111,139,445,514,2121,3306,3632,5900 -oA scans/04-vuln 192.168.56.129
+Nmap scan report for 192.168.56.129
+Host is up (0.0026s latency).
+
+PORT     STATE SERVICE     VERSION
+21/tcp   open  ftp         vsftpd 2.3.4
+| ftp-vsftpd-backdoor: 
+|   VULNERABLE:
+|   vsFTPd version 2.3.4 backdoor
+|     State: VULNERABLE (Exploitable)
+|     IDs:  CVE:CVE-2011-2523  BID:48539
+|       vsFTPd version 2.3.4 backdoor, this was reported on 2011-07-04.
+|     Disclosure date: 2011-07-03
+|     Exploit results:
+|       Shell command: id
+|       Results: uid=0(root) gid=0(root)
+|     References:
+|       https://www.securityfocus.com/bid/48539
+|       http://scarybeastsecurity.blogspot.com/2011/07/alert-vsftpd-download-backdoored.html
+|       https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2011-2523
+|_      https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/unix/ftp/vsftpd_234_backdoor.rb
+22/tcp   open  ssh         OpenSSH 4.7p1 Debian 8ubuntu1 (protocol 2.0)
+23/tcp   open  telnet      Linux telnetd
+25/tcp   open  smtp        Postfix smtpd
+| sslv2-drown: 
+|   ciphers: 
+|     SSL2_DES_192_EDE3_CBC_WITH_MD5
+|     SSL2_RC4_128_EXPORT40_WITH_MD5
+|     SSL2_DES_64_CBC_WITH_MD5
+|     SSL2_RC2_128_CBC_WITH_MD5
+|     SSL2_RC4_128_WITH_MD5
+|     SSL2_RC2_128_CBC_EXPORT40_WITH_MD5
+|   vulns: 
+|     CVE-2016-0800: 
+|       title: OpenSSL: Cross-protocol attack on TLS using SSLv2 (DROWN)
+|       state: VULNERABLE
+|       ids: 
+|         CVE:CVE-2016-0800
+|       description: 
+|               The SSLv2 protocol, as used in OpenSSL before 1.0.1s and 1.0.2 before 1.0.2g and
+|       other products, requires a server to send a ServerVerify message before establishing
+|       that a client possesses certain plaintext RSA data, which makes it easier for remote
+|       attackers to decrypt TLS ciphertext data by leveraging a Bleichenbacher RSA padding
+|       oracle, aka a "DROWN" attack.
+|     
+|       refs: 
+|         https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2016-0800
+|_        https://www.openssl.org/news/secadv/20160301.txt
+| smtp-vuln-cve2010-4344: 
+|_  The SMTP server is not Exim: NOT VULNERABLE
+53/tcp   open  domain      ISC BIND 9.4.2
+80/tcp   open  http        Apache httpd 2.2.8 ((Ubuntu) DAV/2)
+|_http-stored-xss: Couldn't find any stored XSS vulnerabilities.
+| http-csrf: 
+| Spidering limited to: maxdepth=3; maxpagecount=20; withinhost=192.168.56.129
+|   Found the following possible CSRF vulnerabilities: 
+|     
+|     Path: http://192.168.56.129:80/twiki/TWikiDocumentation.html
+|     Form id: 
+|     Form action: http://TWiki.org/cgi-bin/passwd/TWiki/WebHome
+|     
+|     Path: http://192.168.56.129:80/twiki/TWikiDocumentation.html
+|     Form id: 
+|     Form action: http://TWiki.org/cgi-bin/passwd/Main/WebHome
+|     
+|     Path: http://192.168.56.129:80/twiki/TWikiDocumentation.html
+|     Form id: 
+|     Form action: http://TWiki.org/cgi-bin/edit/TWiki/
+|     
+|     Path: http://192.168.56.129:80/twiki/TWikiDocumentation.html
+|     Form id: 
+|     Form action: http://TWiki.org/cgi-bin/view/TWiki/TWikiSkins
+|     
+|     Path: http://192.168.56.129:80/twiki/TWikiDocumentation.html
+|     Form id: 
+|     Form action: http://TWiki.org/cgi-bin/manage/TWiki/ManagingWebs
+|     
+|     Path: http://192.168.56.129:80/mutillidae/index.php?page=user-poll.php
+|     Form id: idpollform
+|     Form action: index.php
+|     
+|     Path: http://192.168.56.129:80/mutillidae/index.php?page=register.php
+|     Form id: id-bad-cred-tr
+|     Form action: index.php?page=register.php
+|     
+|     Path: http://192.168.56.129:80/mutillidae/?page=user-info.php
+|     Form id: id-bad-cred-tr
+|     Form action: ./index.php?page=user-info.php
+|     
+|     Path: http://192.168.56.129:80/mutillidae/index.php?page=user-info.php
+|     Form id: id-bad-cred-tr
+|_    Form action: ./index.php?page=user-info.php
+|_http-server-header: Apache/2.2.8 (Ubuntu) DAV/2
+| http-enum: 
+|_  /tikiwiki/: Tikiwiki
+|_http-trace: TRACE is enabled
+|_http-sql-injection: ERROR: Script execution failed (use -d to debug)
+|_http-dombased-xss: Couldn't find any DOM based XSS.
+| http-fileupload-exploiter: 
+|   
+|_    Couldn't find a file-type field.
+|_http-vuln-cve2017-1001000: ERROR: Script execution failed (use -d to debug)
+111/tcp  open  rpcbind     2 (RPC #100000)
+| rpcinfo: 
+|   program version    port/proto  service
+|   100000  2            111/tcp   rpcbind
+|   100000  2            111/udp   rpcbind
+|   100003  2,3,4       2049/tcp   nfs
+|   100003  2,3,4       2049/udp   nfs
+|   100005  1,2,3      44276/tcp   mountd
+|   100005  1,2,3      56990/udp   mountd
+|   100021  1,3,4      40435/tcp   nlockmgr
+|   100021  1,3,4      52228/udp   nlockmgr
+|   100024  1          59069/tcp   status
+|_  100024  1          59895/udp   status
+139/tcp  open  netbios-ssn Samba smbd 3.X - 4.X (workgroup: WORKGROUP)
+445/tcp  open  netbios-ssn Samba smbd 3.X - 4.X (workgroup: WORKGROUP)
+514/tcp  open  shell       Netkit rshd
+2121/tcp open  ftp         ProFTPD 1.3.1
+3306/tcp open  mysql       MySQL 5.0.51a-3ubuntu5
+3632/tcp open  distccd     distccd v1 ((GNU) 4.2.4 (Ubuntu 4.2.4-1ubuntu4))
+| distcc-cve2004-2687: 
+|   VULNERABLE:
+|   distcc Daemon Command Execution
+|     State: VULNERABLE (Exploitable)
+|     IDs:  CVE:CVE-2004-2687
+|     Risk factor: High  CVSSv2: 9.3 (HIGH) (AV:N/AC:M/Au:N/C:C/I:C/A:C)
+|       Allows executing of arbitrary commands on systems running distccd 3.1 and
+|       earlier. The vulnerability is the consequence of weak service configuration.
+|       
+|     Disclosure date: 2002-02-01
+|     Extra information:
+|       
+|     uid=1(daemon) gid=1(daemon) groups=1(daemon)
+|   
+|     References:
+|       https://nvd.nist.gov/vuln/detail/CVE-2004-2687
+|       https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2004-2687
+|_      https://distcc.github.io/security.html
+5900/tcp open  vnc         VNC (protocol 3.3)
+MAC Address: 00:0C:29:21:02:94 (VMware)
+Service Info: Host:  metasploitable.localdomain; OSs: Unix, Linux; CPE: cpe:/o:linux:linux_kernel
+
+Host script results:
+|_smb-vuln-ms10-054: false
+|_smb-vuln-ms10-061: SMB: Failed to receive bytes: EOF
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Sat Dec 19 20:06:24 2026 -- 1 IP address (1 host up) scanned in 1163.05 seconds

@@ -1,0 +1,5 @@
+# Nmap 7.991 scan initiated Sun Dec 13 12:57:13 2026 as: /usr/lib/nmap/nmap -sn -oA scans/01-host-discovery 192.168.56.129
+Nmap scan report for 192.168.56.129
+Host is up (0.00045s latency).
+MAC Address: 00:0C:29:21:02:94 (VMware)
+# Nmap done at Sun Dec 13 12:57:17 2026 -- 1 IP address (1 host up) scanned in 4.59 seconds
