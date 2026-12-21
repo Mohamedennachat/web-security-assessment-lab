@@ -17,7 +17,8 @@ Scope: only 192.168.56.129 was tested.
 | F9 | Telnet service observed (unencrypted protocol) | Medium | Port 23/tcp | scans/03-services.nmap (service detection) |
 | F10 | SMB message signing disabled | Medium | Ports 139, 445 | scans/03-services.nmap |
 | F11 | HTTP TRACE method enabled | Low | Port 80/tcp | scans/04-vuln.nmap |
-| F12 | Possible CSRF forms (not confirmed) | Info | Port 80/tcp | scans/04-vuln.nmap (needs manual check) |
+| F12 | Possible CSRF forms (not confirmed) | Informational | Port 80/tcp | scans/04-vuln.nmap (needs manual check) |
+| F13 | MySQL root account accepts connections without a password | High | Port 3306/tcp | scans/05-mysql-auth-check.txt |
 
 Not confirmed:
 - Login bypass via SQL injection on Mutillidae (see notes/mutillidae-login-bypass.md)
