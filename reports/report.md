@@ -10,6 +10,10 @@ The highest-priority fixes are to remove or replace the vulnerable FTP and distc
 
 ## 2. Scope and rules of engagement
 
+This assessment was limited to one target: the Metasploitable 2 virtual machine at 192.168.56.129, attached to a VMware Host-only network (VMnet1, subnet 192.168.56.0/24). The tester built and controls this machine, and all testing took place inside a private lab with no route to external networks. The tester's home network and the internet were out of scope. Kali's NAT interface was used only for software updates and for pushing project files to GitHub, and it was never used as a scan source.
+
+Testing followed a set of rules. Only the single target address was scanned. Nmap was run from the Kali host against that address, and no other hosts were probed. Vulnerability detection used Nmap's built-in scripts, which verify a weakness by running a harmless command such as id and reading the output. No interactive shells were opened, no exploit payloads were deployed, and no files on the target were modified or deleted. Web testing was limited to the DVWA and Mutillidae applications on the target. Password guessing was limited to a short list of six common passwords against one account, so the test shows that a weak password was accepted but does not measure lockout or rate-limiting behaviour. Testing was performed during a single session, with the target reset to its default database state where noted.
+
 ## 3. Lab environment and methodology
 
 ## 4. Findings summary
